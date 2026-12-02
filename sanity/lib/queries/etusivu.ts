@@ -148,7 +148,7 @@ export type ArkistoTeaserData = {
     title: string;
     slug: string;
     _updatedAt: string;
-    kaavio: "sijoitushistoria" | "ei" | null;
+    kaavio: "sijoitushistoria" | "keski-ika" | "ei" | null;
     columns: StatColumn[] | null;
     rows: StatRow[] | null;
   } | null;

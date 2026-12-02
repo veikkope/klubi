@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 
+import { KeskiIka } from "@/components/kaaviot/keski-ika";
 import { Sijoitushistoria } from "@/components/kaaviot/sijoitushistoria";
 import { PortableText } from "@/components/portable-text";
 import { Nuoli } from "@/components/ui/nuoli";
@@ -9,6 +10,7 @@ import { SanityImage } from "@/components/sanity-image";
 import { StatTable } from "@/components/ui/stat-table";
 import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
+import { jasennaFinaalit } from "@/lib/keski-ika";
 import { jasennaPisteet } from "@/lib/sijoitushistoria";
 import type { SanityImage as SanityImageData } from "@/lib/types";
 import type { TilastoDoc } from "@/sanity/lib/queries/arkisto";
@@ -134,6 +136,11 @@ export function TilastoBody({
   // kuukausitaulukko avattavana lopussa (docs/decisions/002).
   const pisteet = tilasto.kaavio === "sijoitushistoria" ? jasennaPisteet(tilasto.columns, tilasto.rows) : [];
   const kaavio = pisteet.length >= 2;
+  // Keski-ikä (maailmanmestarit): tunnusluvut ja palkeilla täydennetty
+  // taulukko korvaavat tavallisen taulukon (docs/decisions/003). Jos rivit
+  // eivät kelpaa, näytetään tavallinen taulukko, jotta mikään ei katoa.
+  const finaalit = tilasto.kaavio === "keski-ika" ? jasennaFinaalit(tilasto.columns, tilasto.rows) : [];
+  const ikataulukko = finaalit.length >= 2;
 
   const taulukko = (
     <StatTable
@@ -165,6 +172,8 @@ export function TilastoBody({
           </summary>
           <div className="px-2 pb-2 sm:px-4 sm:pb-4">{taulukko}</div>
         </details>
+      ) : ikataulukko ? (
+        <KeskiIka finaalit={finaalit} nimi={tilasto.title} className="mt-6" />
       ) : (
         (hasTable || (!hasText && !hasImages)) && taulukko
       )}

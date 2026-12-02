@@ -3,7 +3,7 @@
 import type { OhjeSisalto } from "../../lib/ohje/tyypit";
 
 export const OHJE: OhjeSisalto = {
-  "versio": "f63485ee0016",
+  "versio": "fd3374a8f9aa",
   "osiot": [
     {
       "id": "pikaopas",
@@ -1281,6 +1281,65 @@ export const OHJE: OhjeSisalto = {
             },
             {
               "id": "fifa-ranking--jos-jokin-menee-vikaan",
+              "teksti": "Jos jokin menee vikaan",
+              "taso": 2
+            }
+          ]
+        },
+        {
+          "id": "maailmanmestarien-keski-ika",
+          "otsikko": "Lisää MM-finaalin keski-ikä",
+          "osio": "arkisto",
+          "avainsanat": [
+            "maailmanmestarit",
+            "keski-ikä",
+            "ikä",
+            "MM-kisat",
+            "MM-finaali",
+            "loppuottelu",
+            "avauskokoonpano",
+            "mestari",
+            "valmentaja",
+            "kapteeni",
+            "palkit",
+            "kaavio",
+            "Excel"
+          ],
+          "tyypit": [
+            "jalkapalloTilasto"
+          ],
+          "kesto": "noin 5 minuuttia",
+          "paivitetty": "2026-12-02",
+          "html": "<h2 id=\"maailmanmestarien-keski-ika--milloin\">Milloin</h2>\n<p>Kun MM-kisojen loppuottelu on pelattu, kerran neljässä vuodessa (seuraavaksi 2030). Lisäät yhden rivin,\nja sivu <strong>Jalkapalloarkisto → Arvokisat</strong> laskee historian keskiarvon, nuorimman ja vanhimman\nmestarin ja piirtää palkit itse. Kuvaa ei enää tehdä Excelissä.</p>\n<h2 id=\"maailmanmestarien-keski-ika--ennen-kuin-aloitat\">Ennen kuin aloitat</h2>\n<ul>\n<li>Laske mestarijoukkueen loppuottelun avauskokoonpanon (11 pelaajaa) keski-ikä finaalipäivänä\nomassa taulukossasi kuten ennenkin, sekä päävalmentajan ja kapteenin ikä.</li>\n</ul>\n<h2 id=\"maailmanmestarien-keski-ika--askeleet\">Askeleet</h2>\n<ol>\n<li>Vasemmasta valikosta valitse <strong>Jalkapalloarkisto</strong>, sitten <strong>Tilastot</strong> ja <strong>Arvokisat</strong>.</li>\n<li>Valitse listasta taulukko Maailmanmestarien keski-ikä.</li>\n<li>Valitse otsikon alta välilehti <strong>Tilastodata</strong>.</li>\n<li>Paina taulukon alla <strong>Lisää rivi</strong>. Uusi tyhjä rivi tulee taulukon loppuun.</li>\n<li>Kirjoita uudelle riville:\n<ul>\n<li>Vuosi: finaalin vuosi, esimerkiksi 2030</li>\n<li>Mestari: voittajamaa suomeksi samoin kuin MM-mitalitaulukossa, esimerkiksi Espanja</li>\n<li>Keski-ikä: vuosina yhdellä desimaalilla ja pilkulla, esimerkiksi 27,1</li>\n<li>Valmentaja ja Valmentajan ikä: koko nimi ja ikä samoin kuin keski-ikä, esimerkiksi 54,5</li>\n<li>Kapteeni ja Kapteenin ikä: loppuottelun kapteeni ja hänen ikänsä, esimerkiksi 30,7.</li>\n</ul>\n</li>\n<li>Paina oikeassa alakulmassa <strong>Julkaise</strong>.</li>\n</ol>\n<div class=\"markdown-alert markdown-alert-tip\">\n<p class=\"markdown-alert-title\">Vinkki</p>\n<p>Lisää samalla mestari, hopea ja pronssi taulukkoon Jalkapallon MM-kisojen isäntämaat ja mitalistit,\nniin molemmat taulukot ovat ajan tasalla.</p>\n</div>\n<h2 id=\"maailmanmestarien-keski-ika--tulos\">Tulos</h2>\n<ul>\n<li>Alapalkissa lukee &quot;Viimeksi julkaistu juuri nyt&quot;.</li>\n<li>Noin minuutin kuluttua Arvokisat-sivun MM-kisat-osiossa näkyy uusi rivi palkkeineen. Kortti\n&quot;Uusin mestari&quot; näyttää uuden finaalin, ja historian keskiarvo päivittyy itsestään.</li>\n</ul>\n<h2 id=\"maailmanmestarien-keski-ika--lisavalinnat\">Lisävalinnat</h2>\n<ul>\n<li>Valmentajan tai kapteenin tietoja ei vielä ole: jätä solut tyhjiksi. Sivu näyttää viivan, ja\ntaulukon yläpuolelle tulee keltainen muistutus, joka ei estä julkaisua.</li>\n<li>Koko taulukko kerralla Excelistä: paina <strong>Tuo Excelistä</strong>, liitä solut otsikkoriveineen ja valitse\n<strong>Korvaa koko taulukko (sarakkeet ja rivit)</strong>. Sarakkeet ovat Vuosi, Mestari, Keski-ikä, Valmentaja,\nValmentajan ikä, Kapteeni ja Kapteenin ikä.</li>\n<li>Taulukon esittelyteksti on kentässä <strong>Tiivistelmä</strong> välilehdellä <strong>Perustiedot</strong>. Lukuja ei tarvitse\nkirjoittaa tekstiin, sillä sivu laskee ne itse.</li>\n<li>Muu taulukon muokkaus: <a href=\"/studio/ohjeet/tilastotaulukon-paivitys\" data-ohje-kortti=\"tilastotaulukon-paivitys\">Päivitä tilastotaulukko</a></li>\n</ul>\n<h2 id=\"maailmanmestarien-keski-ika--jos-jokin-menee-vikaan\">Jos jokin menee vikaan</h2>\n<ul>\n<li><strong>Julkaise</strong> ei toimi, ja taulukon yläpuolella on punainen ilmoitus, esimerkiksi\n&quot;Rivi 24: keski-ikä … ei kelpaa&quot;: korjaa ilmoituksen rivi ja julkaise uudelleen. Ilmoitus kertoo\nmyös oikean muodon.</li>\n<li>&quot;Vuosi … on jo rivillä …&quot;: sama finaali on kahdesti. Poista toinen rivin valikosta ⋮ <strong>Poista rivi</strong>.</li>\n<li>Sivulla näkyy tavallinen taulukko ilman palkkeja: tarkista välilehdeltä <strong>Tilastodata</strong>, että kohdassa\n<strong>Kuvaaja taulukon yläpuolella</strong> on valittuna <strong>Maailmanmestarien keski-ikä palkkeina (MM-finaalit)</strong>.</li>\n</ul>\n<p>Katso myös: <a href=\"/studio/ohjeet/tilastotaulukon-paivitys\" data-ohje-kortti=\"tilastotaulukon-paivitys\">Päivitä tilastotaulukko</a> · <a href=\"/studio/ohjeet/luonnos-julkaisu-ja-peruminen\" data-ohje-kortti=\"luonnos-julkaisu-ja-peruminen\">Luonnos, julkaisu ja peruminen</a></p>\n",
+          "teksti": "Milloin Kun MM-kisojen loppuottelu on pelattu, kerran neljässä vuodessa (seuraavaksi 2030). Lisäät yhden rivin, ja sivu Jalkapalloarkisto → Arvokisat laskee historian keskiarvon, nuorimman ja vanhimman mestarin ja piirtää palkit itse. Kuvaa ei enää tehdä Excelissä. Ennen kuin aloitat Laske mestarijoukkueen loppuottelun avauskokoonpanon (11 pelaajaa) keski-ikä finaalipäivänä omassa taulukossasi kuten ennenkin, sekä päävalmentajan ja kapteenin ikä. Askeleet Vasemmasta valikosta valitse Jalkapalloarkisto , sitten Tilastot ja Arvokisat . Valitse listasta taulukko Maailmanmestarien keski-ikä. Valitse otsikon alta välilehti Tilastodata . Paina taulukon alla Lisää rivi . Uusi tyhjä rivi tulee taulukon loppuun. Kirjoita uudelle riville: Vuosi: finaalin vuosi, esimerkiksi 2030 Mestari: voittajamaa suomeksi samoin kuin MM-mitalitaulukossa, esimerkiksi Espanja Keski-ikä: vuosina yhdellä desimaalilla ja pilkulla, esimerkiksi 27,1 Valmentaja ja Valmentajan ikä: koko nimi ja ikä samoin kuin keski-ikä, esimerkiksi 54,5 Kapteeni ja Kapteenin ikä: loppuottelun kapteeni ja hänen ikänsä, esimerkiksi 30,7. Paina oikeassa alakulmassa Julkaise . Lisää samalla mestari, hopea ja pronssi taulukkoon Jalkapallon MM-kisojen isäntämaat ja mitalistit, niin molemmat taulukot ovat ajan tasalla. Tulos Alapalkissa lukee \"Viimeksi julkaistu juuri nyt\". Noin minuutin kuluttua Arvokisat-sivun MM-kisat-osiossa näkyy uusi rivi palkkeineen. Kortti \"Uusin mestari\" näyttää uuden finaalin, ja historian keskiarvo päivittyy itsestään. Lisävalinnat Valmentajan tai kapteenin tietoja ei vielä ole: jätä solut tyhjiksi. Sivu näyttää viivan, ja taulukon yläpuolelle tulee keltainen muistutus, joka ei estä julkaisua. Koko taulukko kerralla Excelistä: paina Tuo Excelistä , liitä solut otsikkoriveineen ja valitse Korvaa koko taulukko (sarakkeet ja rivit) . Sarakkeet ovat Vuosi, Mestari, Keski-ikä, Valmentaja, Valmentajan ikä, Kapteeni ja Kapteenin ikä. Taulukon esittelyteksti on kentässä Tiivistelmä välilehdellä Perustiedot . Lukuja ei tarvitse kirjoittaa tekstiin, sillä sivu laskee ne itse. Muu taulukon muokkaus: Päivitä tilastotaulukko Jos jokin menee vikaan Julkaise ei toimi, ja taulukon yläpuolella on punainen ilmoitus, esimerkiksi \"Rivi 24: keski-ikä … ei kelpaa\": korjaa ilmoituksen rivi ja julkaise uudelleen. Ilmoitus kertoo myös oikean muodon. \"Vuosi … on jo rivillä …\": sama finaali on kahdesti. Poista toinen rivin valikosta ⋮ Poista rivi . Sivulla näkyy tavallinen taulukko ilman palkkeja: tarkista välilehdeltä Tilastodata , että kohdassa Kuvaaja taulukon yläpuolella on valittuna Maailmanmestarien keski-ikä palkkeina (MM-finaalit) . Katso myös: Päivitä tilastotaulukko · Luonnos, julkaisu ja peruminen",
+          "otsikot": [
+            {
+              "id": "maailmanmestarien-keski-ika--milloin",
+              "teksti": "Milloin",
+              "taso": 2
+            },
+            {
+              "id": "maailmanmestarien-keski-ika--ennen-kuin-aloitat",
+              "teksti": "Ennen kuin aloitat",
+              "taso": 2
+            },
+            {
+              "id": "maailmanmestarien-keski-ika--askeleet",
+              "teksti": "Askeleet",
+              "taso": 2
+            },
+            {
+              "id": "maailmanmestarien-keski-ika--tulos",
+              "teksti": "Tulos",
+              "taso": 2
+            },
+            {
+              "id": "maailmanmestarien-keski-ika--lisavalinnat",
+              "teksti": "Lisävalinnat",
+              "taso": 2
+            },
+            {
+              "id": "maailmanmestarien-keski-ika--jos-jokin-menee-vikaan",
               "teksti": "Jos jokin menee vikaan",
               "taso": 2
             }

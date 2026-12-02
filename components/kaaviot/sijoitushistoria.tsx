@@ -20,7 +20,7 @@ import { SijoitusKaavio } from "./sijoituskaavio";
  * sihteerin ei tarvitse päivittää lukuja tekstiin (docs/decisions/002).
  */
 
-function Tunnusluku({ otsikko, arvo, selite, children }: { otsikko: string; arvo: string; selite: string; children?: ReactNode }) {
+export function Tunnusluku({ otsikko, arvo, selite, children }: { otsikko: string; arvo: string; selite: string; children?: ReactNode }) {
   return (
     <div className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
       <dt className="text-sm text-muted">{otsikko}</dt>

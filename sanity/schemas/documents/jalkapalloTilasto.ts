@@ -3,6 +3,7 @@ import { defineField, defineType } from "sanity";
 import { HUUHKAJAT_OSIOT, findHuuhkajatOsio, osioLiittyyKauteen } from "../../../lib/huuhkajat-osiot";
 import { TILASTO_KATEGORIA_VALINNAT, kategorianNimi } from "../../../lib/tilasto-kategoriat";
 import { MESTARUUSMAAT } from "../../../lib/ulkomaiset-mestarit";
+import { tarkistaKeskiIka } from "../../../lib/keski-ika";
 import { tarkistaSijoitushistoria, type Ongelma, type Rivi, type Sarake } from "../../../lib/sijoitushistoria";
 import { TaulukkoKontekstiInput } from "../../components/taulukkoeditori/konteksti";
 import { seoFields } from "../objects/seoFields";
@@ -18,14 +19,21 @@ import {
 import { HAKUKONEET_RYHMA, OSOITE_OTSIKKO } from "../objects/sanasto";
 import { rivitKentta, sarakkeetKentta } from "../objects/taulukkoKentat";
 
+/** Kuvaajakohtainen tarkistus: data tarkistetaan tiukasti vain, kun kuvaaja on valittu. */
+const KAAVION_TARKISTUS: Record<string, (sarakkeet: Sarake[] | undefined, rivit: Rivi[] | undefined) => Ongelma[]> = {
+  sijoitushistoria: tarkistaSijoitushistoria,
+  "keski-ika": tarkistaKeskiIka,
+};
+
 /** Näytetään enintään viisi ongelmaa kerralla, jotta ilmoitus pysyy luettavana. */
-function sijoitushistorianOngelmat(
+function kaavionOngelmat(
   rivit: unknown,
   document: Record<string, unknown> | undefined,
   taso: Ongelma["taso"],
 ): true | string {
-  if (document?.kaavio !== "sijoitushistoria") return true;
-  const ongelmat = tarkistaSijoitushistoria(document.columns as Sarake[] | undefined, rivit as Rivi[] | undefined).filter(
+  const tarkista = KAAVION_TARKISTUS[String(document?.kaavio ?? "")];
+  if (!tarkista) return true;
+  const ongelmat = tarkista(document?.columns as Sarake[] | undefined, rivit as Rivi[] | undefined).filter(
     (o) => o.taso === taso,
   );
   if (ongelmat.length === 0) return true;
@@ -157,19 +165,22 @@ export const jalkapalloTilasto = defineType({
       name: "kaavio",
       title: "Kuvaaja taulukon yläpuolella",
       description:
-        "Sijoitushistoria piirtää taulukosta käyrän, tunnusluvut ja valmentajakaudet itsestään. " +
-        "Taulukossa tarvitaan sarakkeet Kuukausi (esim. 2026/10), Sija (numero) ja Valmentaja. " +
-        "Uusi kuukausi lisätään taulukon loppuun, ja kuvaaja päivittyy julkaisun jälkeen.",
+        "Sivu piirtää kuvaajan ja tunnusluvut taulukon riveistä itse, ja ne päivittyvät julkaisun jälkeen. " +
+        "Sijoitushistoria tarvitsee sarakkeet Kuukausi (esim. 2026/10), Sija (numero) ja Valmentaja. " +
+        "Maailmanmestarien keski-ikä (yksi rivi MM-finaalia kohden) tarvitsee sarakkeet Vuosi, Mestari ja Keski-ikä (esim. 27,1), ja halutessa Valmentaja, " +
+        "Valmentajan ikä, Kapteeni ja Kapteenin ikä. Uusi rivi lisätään taulukon loppuun.",
       type: "string",
       options: {
         list: [
           { title: "Ei kuvaajaa, pelkkä taulukko", value: "ei" },
           { title: "Sijoitushistoria (esim. FIFA-ranking)", value: "sijoitushistoria" },
+          { title: "Maailmanmestarien keski-ikä palkkeina (MM-finaalit)", value: "keski-ika" },
         ],
         layout: "radio",
       },
-      // Toistaiseksi vain FIFA-rankingille (docs/decisions/002); jo valittu näkyy aina.
-      hidden: ({ document }) => document?.category !== "fifa-ranking" && !document?.kaavio,
+      // FIFA-ranking ja arvokisat (docs/decisions/002 ja 003); jo valittu näkyy aina.
+      hidden: ({ document }) =>
+        document?.category !== "fifa-ranking" && document?.category !== "arvokisa" && !document?.kaavio,
       group: "data",
     }),
     sarakkeetKentta({ group: "data" }),
@@ -177,8 +188,8 @@ export const jalkapalloTilasto = defineType({
       group: "data",
       // Kuvaajan data tarkistetaan tiukasti, muut taulukot ovat vapaata tekstiä.
       validation: (rule) => [
-        rule.custom((rivit, context) => sijoitushistorianOngelmat(rivit, context.document, "virhe")),
-        rule.custom((rivit, context) => sijoitushistorianOngelmat(rivit, context.document, "varoitus")).warning(),
+        rule.custom((rivit, context) => kaavionOngelmat(rivit, context.document, "virhe")),
+        rule.custom((rivit, context) => kaavionOngelmat(rivit, context.document, "varoitus")).warning(),
       ],
     }),
     defineField({

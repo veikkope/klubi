@@ -51,6 +51,7 @@ export const OHJE_TYYPEILLE: Readonly<Record<string, readonly string[]>> = {
     "tekstin-muotoilu",
     "tilastotaulukon-paivitys",
     "fifa-ranking",
+    "maailmanmestarien-keski-ika",
     "uusi-tilastotaulukko",
     "huuhkajat-ja-kansojen-liiga",
     "karsinnat",

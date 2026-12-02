@@ -39,8 +39,8 @@ export interface TilastoDoc {
   intro: PortableTextBlock[] | null;
   columns: StatColumn[] | null;
   rows: StatRow[] | null;
-  /** Taulukosta piirrettävä kuvaaja (`lib/sijoitushistoria.ts`); "ei" tai null = pelkkä taulukko. */
-  kaavio: "sijoitushistoria" | "ei" | null;
+  /** Taulukosta piirrettävä kuvaaja (`lib/sijoitushistoria.ts`, `lib/keski-ika.ts`); "ei" tai null = pelkkä taulukko. */
+  kaavio: "sijoitushistoria" | "keski-ika" | "ei" | null;
   /** Taulukon alla näytettävä teksti: otteluraportit, kokoonpanot, selitteet. */
   lisatiedot: PortableTextBlock[] | null;
   kuvat: SanityImage[] | null;
