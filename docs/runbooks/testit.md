@@ -61,6 +61,7 @@ Miksi: type-check, yksikkötestit, `sanity schema validate` ja build eivät hava
 | Tehtävä | Komento |
 |---|---|
 | Saavutettavuustesti (axe, WCAG 2.1 AA) | `npm run test:saavutettavuus` (sivusto käynnissä; `BASE_URL=…` muu osoite) |
+| Taulukoiden turhat vierityspalkit oikeassa selaimessa (pystyylivuoto virhe, "melkein mahtuu" varoitus; aja kun taulukon ulkoasu muuttuu) | `npm run test:taulukot` (sivusto käynnissä; `BASE_URL=…`, `SIVUT=…`) |
 | Taulukoiden sijainnit productionia ja sivustoa vasten (vain luku; `BASE_URL=…`, `SANITY_DATASET=…` muu kohde) | `npm run verify:sijainnit` |
 | Migraation tarkistukset | `npm run verify:migration`, `verify:content`, `verify:redirects`, `verify:blogspot` |
 

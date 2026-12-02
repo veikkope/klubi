@@ -44,6 +44,7 @@
     "test:joukkueet": "tsx scripts/test-joukkueet.ts",
     "test:litmanen": "tsx scripts/test-litmanen.ts",
     "test:saavutettavuus": "tsx scripts/test-saavutettavuus.ts",
+    "test:taulukot": "tsx scripts/test-taulukot-selaimessa.ts",
     "brandikuvat": "tsx scripts/brandikuvat.ts",
     "test:kuvat": "tsx scripts/test-kuvat.ts",
     "test:varmuuskopio": "tsx scripts/test-varmuuskopio.ts",

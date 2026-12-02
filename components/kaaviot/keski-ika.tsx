@@ -45,9 +45,18 @@ function Merkki({ tyyppi }: { tyyppi: "nuorin" | "vanhin" }) {
   );
 }
 
-/** Keskiarvon pystyviiva: ulottuu solun koko korkeudelle, joten riveistä muodostuu yhtenäinen viiva. */
-function Keskiviiva() {
-  return <span aria-hidden="true" className="absolute top-0 -bottom-px left-1/2 w-px bg-border-strong" />;
+/**
+ * Keskiarvon pystyviiva: ulottuu solun koko korkeudelle, joten riveistä muodostuu
+ * yhtenäinen viiva. Rivien välissä se jatkuu 1 px rivin alareunan yli, mutta ei
+ * alarivillä: siellä yli jatkuva viiva toi taulukkoon pystyvierityspalkin.
+ */
+function Keskiviiva({ viimeinen = false }: { viimeinen?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("absolute top-0 left-1/2 w-px bg-border-strong", viimeinen ? "bottom-0" : "-bottom-px")}
+    />
+  );
 }
 
 function Palkki({ ero, mittakaava }: { ero: number; mittakaava: number }) {
@@ -159,7 +168,7 @@ export function KeskiIka({
             tabIndex={0}
             role="region"
             aria-label={nimi}
-            className="taulukko-vieritin relative overflow-x-auto rounded-2xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="taulukko-vieritin relative overflow-x-auto overflow-y-hidden rounded-2xl border border-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <table className="w-full border-separate border-spacing-0 text-sm">
               <caption className="sr-only">{nimi}</caption>
@@ -244,7 +253,7 @@ export function KeskiIka({
                   <td className="border-t border-border-strong px-2 py-0 sm:px-3">
                     <span className="flex items-center gap-3">
                       <span aria-hidden="true" className="relative block h-11 min-w-24 flex-1 sm:min-w-24">
-                        <Keskiviiva />
+                        <Keskiviiva viimeinen />
                       </span>
                       <span className="hidden w-9 sm:inline" />
                     </span>

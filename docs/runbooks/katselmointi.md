@@ -10,3 +10,4 @@ Pluginin `reviewer`-agentti lukee tämän yleisen listansa lisäksi.
 - **Studio- tai skeemamuutos:** onko `npm run savutesti:studio` ajettu? Onko ylläpito-ohjeen kortti (`docs/ohje/`) päivitetty ja `npm run ohje` ajettu?
 - **Sääntö testiksi:** uusi liiketoimintasääntö (arvosanat, kommentit, linkit, polut) on testissä `scripts/test-*.ts` ja mukana `npm test`issä.
 - **Henkilötiedot:** kommenttien ja arvostelujen tiedot eivät päädy lokeihin.
+- **Taulukon ulkoasu muuttui** (`StatTable`, `components/kaaviot/`): onko `npm run test:taulukot` ajettu? Pystyylivuoto ei ole sallittu, ja tietokoneen näytöllä taulukko joko mahtuu reilulla varalla tai vierii selvästi (palaute 2.12.2026: turhat vierityspalkit).

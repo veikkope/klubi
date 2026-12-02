@@ -177,6 +177,14 @@ test("skeema: kuvaaja valittavissa arvokisatilastossa ja tarkistus kytketty", ()
   assert.match(skeema, /document\?\.category !== "arvokisa"/);
 });
 
+test("taulukko ei vieri pystyyn (turha pystyvierityspalkki, palaute 2.12.2026)", () => {
+  // Keskiarvoviiva jatkuu 1 px rivin yli; alarivillä se toi 1 px ylivuodon ja
+  // pystypalkin. Selaintesti: npm run test:taulukot.
+  const komponentti = readFileSync("components/kaaviot/keski-ika.tsx", "utf8");
+  assert.match(komponentti, /taulukko-vieritin[^"]*overflow-y-hidden/);
+  assert.match(komponentti, /<Keskiviiva viimeinen \/>/);
+});
+
 test("jokainen taulukkoja hakeva kysely tuo kuvaajan valinnan", () => {
   // 2.12.2026: Arvokisat-sivun kysely ei hakenut kaavio-kenttää, joten
   // keski-ikätaulukko näkyi tavallisena taulukkona.
