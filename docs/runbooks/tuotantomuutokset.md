@@ -49,6 +49,7 @@ Ajo: `npx tsx scripts/kerta/<tiedosto>.ts [--production] [--vie]`. Kaikki ovat o
 | `2026-10-22-ravintolat-tiivistelma` | Ravintoloiden tuonnin tiivistelmä pois: ensin arvosana- ja osoitevirke (22.10.), sitten jäljelle jäänyt käyntivirke, jolloin kenttä poistetaan (23.10.). Luvut olivat jäädytettyjä; sivu laskee ne itse. Isän tekstiin ei kosketa. Ei vaadi deployta | ajettu 22.10.2026 (molemmat vaiheet) |
 | `2026-11-17-tapahtumien-otsikko` | Etusivun tapahtumien otsikko "Nähdään" pois (v3-migraation esimerkkiarvo, palaute 17.11.): kenttä poistetaan, sivu näyttää oletuksen "Tulevat tapahtumat". Isän omaan otsikkoon ei kosketa. Vasta deployn jälkeen | ajettu 17.11.2026 |
 | `2026-12-02-mm-keski-ika` | Maailmanmestarien keski-ikä taulukoksi `data/mm-mestarien-keski-ika.tsv`:stä (kuvaaja `keski-ika`), vanha Excel-kuva, väliotsikko ja selite pois MM-mitalitaulukon Lisätiedoista (docs/decisions/003). Vasta deployn jälkeen | ajettu 2.12.2026 |
+| `2026-12-02-mm-kapteeni-2026` | Maailmanmestarien keski-iän vuoden 2026 kapteeniksi Rodri (30,1 v) Lamine Yamalin tilalle (asiakkaan korjaus). Kohdennettu patch, vain jos solut ovat yhä ennallaan. Ei vaadi deployta | odottaa |
 
 `tyokalut:siivous` poistaa yli 3 kk vanhat ajetut kertaskriptit (git muistaa).
 

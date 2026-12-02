@@ -109,6 +109,8 @@ test("lähdedata: 23 finaalia, luvut kuten sihteerin taulukossa", () => {
   }
   // Vuoden 2026 valmentaja: lähteeseen oli kopioitunut Argentiinan Scaloni.
   assert.notEqual(finaalit.at(-1)!.valmentaja!.nimi, "Lionel Scaloni");
+  // Vuoden 2026 kapteeni: lähteessä C-merkintä oli Lamine Yamalilla, asiakas korjasi Rodriksi.
+  assert.deepEqual(finaalit.at(-1)!.kapteeni, { nimi: "Rodri", ika: 30.1 });
   assert.match(keskiIanYhteenveto(finaalit, "Maailmanmestarien keski-ikä"), /23 MM-finaalia vuosina 1930–2026\. Historian keskiarvo 27,5 vuotta/);
 });
 
