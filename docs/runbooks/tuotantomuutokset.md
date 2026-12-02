@@ -48,7 +48,7 @@ Ajo: `npx tsx scripts/kerta/<tiedosto>.ts [--production] [--vie]`. Kaikki ovat o
 | `2026-10-16-fifa-ranking` | FIFA-ranking taulukoksi `data/fifa-ranking.tsv`:stä ja kuvaaja päälle; vanha rankingkuva ja käsin kirjoitettu sija pois johdannosta, osiosivun tekstit (docs/decisions/002). Vasta deployn jälkeen | ajettu 16.10.2026 |
 | `2026-10-22-ravintolat-tiivistelma` | Ravintoloiden tuonnin tiivistelmä pois: ensin arvosana- ja osoitevirke (22.10.), sitten jäljelle jäänyt käyntivirke, jolloin kenttä poistetaan (23.10.). Luvut olivat jäädytettyjä; sivu laskee ne itse. Isän tekstiin ei kosketa. Ei vaadi deployta | ajettu 22.10.2026 (molemmat vaiheet) |
 | `2026-11-17-tapahtumien-otsikko` | Etusivun tapahtumien otsikko "Nähdään" pois (v3-migraation esimerkkiarvo, palaute 17.11.): kenttä poistetaan, sivu näyttää oletuksen "Tulevat tapahtumat". Isän omaan otsikkoon ei kosketa. Vasta deployn jälkeen | ajettu 17.11.2026 |
-| `2026-12-02-mm-keski-ika` | Maailmanmestarien keski-ikä taulukoksi `data/mm-mestarien-keski-ika.tsv`:stä (kuvaaja `keski-ika`), vanha Excel-kuva, väliotsikko ja selite pois MM-mitalitaulukon Lisätiedoista (docs/decisions/003). Vasta deployn jälkeen | odottaa |
+| `2026-12-02-mm-keski-ika` | Maailmanmestarien keski-ikä taulukoksi `data/mm-mestarien-keski-ika.tsv`:stä (kuvaaja `keski-ika`), vanha Excel-kuva, väliotsikko ja selite pois MM-mitalitaulukon Lisätiedoista (docs/decisions/003). Vasta deployn jälkeen | ajettu 2.12.2026 |
 
 `tyokalut:siivous` poistaa yli 3 kk vanhat ajetut kertaskriptit (git muistaa).
 
@@ -66,3 +66,4 @@ Ajo: `npx tsx scripts/kerta/<tiedosto>.ts [--production] [--vie]`. Kaikki ovat o
 | 22.10.2026 | Ravintoloiden tiivistelmästä arvosana- ja osoitevirke pois (498 kpl, palaute) | `2026-10-22-ravintolat-tiivistelma --production --vie` | `production-2026-10-22-2111.tar.gz` |
 | 22.10.2026 | Ravintoloiden tuonnin tiivistelmä kokonaan pois (käyntivirke, 498 kpl, palaute) | `2026-10-22-ravintolat-tiivistelma --production --vie` | `production-2026-10-22-2122.tar.gz` |
 | 17.11.2026 | Etusivun tapahtumien otsikko "Nähdään" pois (1 kenttä, palaute) | `2026-11-17-tapahtumien-otsikko --production --vie` | `production-2026-11-17-1952.tar.gz` |
+| 2.12.2026 | Maailmanmestarien keski-ikä taulukoksi (23 finaalia, kuvaaja `keski-ika`), vanha Excel-kuva, väliotsikko ja selite pois MM-mitalitaulukosta (docs/decisions/003, asiakkaan toive) | `2026-12-02-mm-keski-ika --production --vie` | `production-2026-12-02-2004.tar.gz` |
